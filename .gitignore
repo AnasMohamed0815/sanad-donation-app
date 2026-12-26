@@ -1,0 +1,41 @@
+# ---- Visual Studio ----
+.vs/
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+ipch/
+# ---- build output ----
+x64/
+x86/
+Debug/
+Release/
+bin/
+obj/
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.res
+*.tlog
+*.log
+*.idb
+*.metagen
+# ---- secrets / local settings (never commit) ----
+Secrets.h
+*.env
+.env
+settings.ini
+remember.dat
+# ---- archives / backups (never commit) ----
+*.rar
+*.zip
+*.7z
+*.bak
+
+# ---- OS ----
+Thumbs.db
+Desktop.ini
+.DS_Store

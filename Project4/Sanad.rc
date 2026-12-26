@@ -1,0 +1,6 @@
+// Sanad.rc - embeds the application icon and the logo inside the .exe (nothing else to copy to other PCs).
+// Needs these files next to this .rc file:   assets\logo.png   and   assets\app.ico
+#include "Resources.h"
+
+IDI_SANAD ICON "assets\\app.ico"
+IDR_LOGO RCDATA "assets\\logo.png"
