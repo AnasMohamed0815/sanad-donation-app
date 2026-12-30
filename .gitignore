@@ -7,7 +7,8 @@
 *.VC.db
 *.VC.opendb
 ipch/
-# ---- build output ----
+
+# ---- Build output ----
 x64/
 x86/
 Debug/
@@ -23,13 +24,16 @@ obj/
 *.log
 *.idb
 *.metagen
-# ---- secrets / local settings (never commit) ----
+
+# ---- Secrets / Local settings (never commit) ----
 Secrets.h
 *.env
 .env
+.env.*
 settings.ini
 remember.dat
-# ---- archives / backups (never commit) ----
+
+# ---- Archives / Backups (never commit) ----
 *.rar
 *.zip
 *.7z
@@ -39,3 +43,9 @@ remember.dat
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# ---- Temporary files ----
+*.tmp
+*.temp
+*.swp
+*.swo
