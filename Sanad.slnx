@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Project4/Project4.vcxproj" />
+  <Project Path="Sanad/Sanad.vcxproj" Id="e2bee385-36ac-2a02-62ac-8349ba28f452" />
 </Solution>
