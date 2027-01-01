@@ -144,7 +144,7 @@ The application follows a client-backend architecture, with the Windows desktop 
 Sanad/
 │
 ├── Project4/
-│   ├── assets/
+│   ├─ assets/
 │   ├── Main.cpp
 │   ├── PageBase.*
 │   ├── Auth.*
