@@ -1,150 +1,150 @@
-# Sanad (سند) – Charity Donation Management System
+# Sanad – Charity Donation Management System
 
-**Sanad** is a native Windows desktop application developed using **C++17** and **Win32 API**. It aims to connect people who have unused or extra items with people who need them, making charitable donations easier, more organized, and accessible.
+**Sanad (سند)** is a Windows desktop application designed to make charitable donations more organized, accessible, and trackable. It connects donors who have unused items with beneficiaries who need them through a structured donation and request management system.
 
-Donors can publish available items, beneficiaries can request the quantities they need, and administrators can manage donations and requests through a centralized dashboard.
-
-The application uses **Supabase** as its backend, providing PostgreSQL database services, authentication, file storage, and Row Level Security (RLS). No custom backend server is required.
-
-- **Platform:** Windows 10 / 11
-- **Languages:** Arabic, English, and French
-- **Interface:** Full RTL support
-- **Themes:** Light, Dark, and System
-- **Application:** Portable Windows executable (.exe)
-
----
+The application supports **Arabic, English, and French**, with full Right-to-Left (RTL) interface support for Arabic.
 
 ## Application Tour
 
 ![Sanad Application Tour](docs/screenshots/Sanad_app_tour.png)
 
-## Application Screenshots
+## Screenshots
 
-### 1. Home Dashboard
-![Home Dashboard](docs/screenshots/1_Home.png)
+| Home | Find Donations |
+|---|---|
+| ![Home](docs/screenshots/1_Home.png) | ![Find Donations](docs/screenshots/2_Find_Donations.png) |
 
-### 2. Find Donations
-![Find Donations](docs/screenshots/2_Find_Donations.png)
+| My Activity | Notifications |
+|---|---|
+| ![My Activity](docs/screenshots/3_My_Activity.png) | ![Notifications](docs/screenshots/4_Notifications.png) |
 
-### 3. My Activity
-![My Activity](docs/screenshots/3_My_Activity.png)
+| Profile | Settings |
+|---|---|
+| ![Profile](docs/screenshots/5_Profile.png) | ![Settings](docs/screenshots/7_Settings.png) |
 
-### 4. Notifications
-![Notifications](docs/screenshots/4_Notifications.png)
+### Admin Dashboard
 
-### 5. User Profile
-![User Profile](docs/screenshots/5_Profile.png)
-
-### 6. Settings
-![Settings](docs/screenshots/7_Settings.png)
-
-### 7. Admin Dashboard
 ![Admin Dashboard](docs/screenshots/8_Admin_Dashboard.png)
 
----
+## Architecture
 
-## System Architecture
+![Sanad Architecture](docs/screenshots/Sanad_architecture.png)
 
-The application follows a client-backend architecture, with the Windows desktop application communicating directly with Supabase services over HTTPS.
+## Main Features
 
-![Sanad System Architecture](docs/screenshots/Sanad_architecture.png)
+### 1. User Authentication and Account Management
 
-**Main components:**
-- **Desktop Client:** C++17 application built with Win32 API and GDI+.
-- **Database:** Supabase PostgreSQL.
-- **Authentication:** Supabase Auth.
-- **File Storage:** Supabase Storage.
-- **Access Control:** PostgreSQL Row Level Security (RLS).
-- **Backend Logic:** SQL functions, triggers, and database-level operations.
+- User registration and login using Supabase Authentication.
+- Password reset functionality.
+- Profile management and profile picture support.
+- Secure password change with current-password verification.
+- Remember Me functionality using Windows DPAPI encryption.
+- User account blocking and unblocking by administrators.
 
----
+### 2. Donation Management
 
-## Features
+- Create donations with descriptions, categories, quantities, conditions, and images.
+- Edit or cancel personal donations.
+- Donation approval and rejection by administrators.
+- Donation status tracking.
+- Automatic availability and quantity management.
 
-### 1. User Accounts & Authentication
-- User registration and login.
-- Remember Me functionality with Windows DPAPI encryption.
-- Forgot password using an emailed verification code.
-- Blocked account handling.
-- Secure communication over HTTPS.
+### 3. Find Donations
 
-### 2. Home Dashboard
-- Live statistics.
-- Quick access to common actions.
-- Latest donations.
-- Pull-to-refresh and automatic refresh.
-
-### 3. Donation Management
 - Browse available donations.
-- Search, filter, sort, and paginate donation listings.
-- Detailed donation information with images.
-- Share donations through WhatsApp, Telegram, and email, or copy their links.
-- Report inappropriate donations.
+- Search by donation name or area.
+- Filter by category, governorate, area, and status.
+- Sort donations by date, quantity, or name.
+- Pagination for large donation lists.
+- View detailed donation information, including images, quantity, condition, donor information, and pickup location.
+- Request donations, report inappropriate listings, and share donation information.
 
-### 4. Add Donation
-- Validated donation submission form.
-- Image upload through Supabase Storage.
-- New donations require administrator approval before becoming publicly available.
+### 4. Quantity-Based Donation Requests
 
-### 5. Donation Requests & Inventory
-- Beneficiaries can request specific quantities.
-- Available stock is reserved immediately when a request is submitted.
-- Reserved quantities are returned when requests are cancelled or rejected.
+- Beneficiaries can request a specific quantity instead of the entire donation.
+- Requested quantities are reserved automatically.
+- Administrators can accept, reject, or complete requests.
+- Users can cancel their requests.
+- Beneficiaries can confirm that they have received the requested items.
+- Donation quantities and statuses are updated according to request activity.
 
-### 6. User Activity & Personalization
-- My Activity page.
-- Notifications.
-- User profile management.
-- Language preferences: Arabic, English, and French.
-- Light, Dark, and System themes.
-- Notification preferences.
+### 5. My Activity
+
+- View personal donations and requests.
+- Track received donations.
+- View activity statistics.
+- Manage personal donation listings.
+- Cancel requests and confirm received items.
+- Monitor donation and request statuses.
+
+### 6. Notifications
+
+- Notifications for new donation requests.
+- Updates about donation approvals and rejections.
+- Notifications when request statuses change.
+- Separate All, Unread, and Read notification tabs.
+- Mark notifications as read.
+- Delete individual notifications or clear all notifications.
 
 ### 7. Admin Dashboard
-- Centralized administrative dashboard.
-- Statistics and charts.
-- Approve, reject, and delete donations.
-- Accept or reject beneficiary requests.
-- Block users.
-- CSV data export.
 
----
+- View system-wide statistics.
+- Approve, reject, and delete donations.
+- Accept, reject, and complete donation requests.
+- Block and unblock user accounts.
+- Monitor donation activity.
+- View charts and statistics by category, governorate, and month.
+- Export administrative reports to CSV.
+
+### 8. Personalization and Settings
+
+- Arabic, English, and French language support.
+- Full RTL layout support.
+- Light, Dark, and System themes.
+- Notification preferences.
+- Remember Me settings.
+
+### 9. Sharing
+
+- Share donation details through WhatsApp, Telegram, and email.
+- Copy donation details directly.
 
 ## Technologies Used
 
-| Category | Technology |
+| Technology | Purpose |
 |---|---|
-| Programming Language | C++17 |
-| Desktop UI | Win32 API |
-| Graphics | GDI+ |
-| Networking | WinHTTP |
-| Data Format | JSON |
-| Backend | Supabase |
-| Database | PostgreSQL |
-| Authentication | Supabase Auth |
-| File Storage | Supabase Storage |
-| Database Security | Row Level Security (RLS) |
-| Local Credential Protection | Windows DPAPI |
-| Development Environment | Visual Studio 2022 |
+| C++17 | Core application development |
+| Win32 API | Native Windows desktop interface |
+| GDI+ | Graphics, drawing, and image rendering |
+| Supabase | Backend services and database |
+| PostgreSQL | Relational database |
+| Supabase Auth | User authentication |
+| Supabase Storage | Donation images and profile pictures |
+| Row Level Security (RLS) | Database access control |
+| Windows DPAPI | Local sensitive-data protection |
+| HTTPS | Secure communication with Supabase |
+| Visual Studio | Development environment |
 
-### Technical Highlights
-- Custom-drawn desktop interface using Win32 API and GDI+.
-- Double-buffered rendering to reduce flickering.
-- DPI-aware interface.
-- RTL layout mirroring for Arabic.
-- Custom JSON parsing.
-- HTTPS-only networking.
-- Database-level validation and authorization.
-- SQL functions and triggers for critical operations.
+## Technical Highlights
 
----
+- Native Windows desktop application built using C++17.
+- Custom graphical interface implemented with Win32 API and GDI+.
+- No custom backend server is required.
+- Supabase provides authentication, database, and storage services.
+- Database operations are protected using Row Level Security policies.
+- Quantity-based request management with automatic reservation and status updates.
+- Multilingual interface with Arabic RTL support.
+- Local Remember Me credentials are protected using Windows DPAPI.
+- CSV export for administrative reporting.
+- Structured database scripts for setting up the backend.
 
 ## Project Structure
 
 ```text
-Sanad/
+sanad-donation-app/
 │
-├── Project4/
-│   ├─ assets/
+├── Sanad/
+│   ├── assets/
 │   ├── Main.cpp
 │   ├── PageBase.*
 │   ├── Auth.*
@@ -175,13 +175,11 @@ Sanad/
 │       ├── Sanad_app_tour.png
 │       └── Sanad_architecture.png
 │
-├── Project4.slnx
+├── Sanad.slnx
 ├── README.md
 ├── .gitignore
 └── LICENSE
 ```
-
----
 
 ## Getting Started
 
@@ -190,104 +188,77 @@ Sanad/
 Before building the application, make sure you have:
 
 - Windows 10 or Windows 11.
-- Visual Studio 2022.
+- Visual Studio 2026 with Platform Toolset **v145**.
 - Desktop development with C++ workload.
 - Windows SDK.
 - A Supabase account.
 
+**Visual Studio 2022 compatibility:** If you are using Visual Studio 2022, change the project's Platform Toolset to **v143** in the project properties, provided the remaining project configuration is compatible.
+
 ### 2. Supabase Configuration
 
-1. Create a new project at [Supabase](https://supabase.com).
-2. Open the SQL Editor.
-3. Execute the database scripts in the following order:
+Sanad uses Supabase for authentication, database management, and file storage.
 
-```text
-sanad_00_base_schema.sql
-sanad_pages_8_11.sql
-sanad_signup_trigger.sql
-sanad_02_pages_5_6_7.sql
-sanad_03_quantity_and_status.sql
-sanad_04_admin_approval.sql
-sanad_05_admin_notifications.sql
-```
+To configure the backend:
 
-**Optional:** Execute `sanad_01_seed_demo_data.sql` after registering a user to populate demo data.
+1. Create a Supabase project.
+2. Open the SQL Editor in your Supabase dashboard.
+3. Execute the SQL scripts inside the `database/` directory in the required order.
+4. Configure the required database tables, functions, triggers, and Row Level Security policies.
+5. Create the required storage buckets and configure their access policies.
+6. Configure the application with your Supabase project URL and public anon key.
 
-4. Assign administrator privileges to your account:
+The database scripts include the base schema, user registration trigger, donation management, quantity-based requests, administrative approval, and notification functionality.
 
-```sql
-UPDATE public.profiles
-SET role = 'admin'
-WHERE email = 'you@example.com';
-```
-
-Replace the email with your registered account email.
+The optional `sanad_01_seed_demo_data.sql` script can be used to insert demonstration data.
 
 ### 3. Application Configuration
 
-1. Open the solution in Visual Studio 2022.
-2. Navigate to the `Project4` directory.
-3. Copy `Secrets.example.h` and rename the copy to `Secrets.h`.
-4. Configure your Supabase credentials:
+1. Open the project in Visual Studio.
+2. Locate `Secrets.example.h`.
+3. Create your local `Secrets.h` file using the example configuration.
+4. Add your Supabase project URL and public anon key.
+5. Make sure `Secrets.h` is excluded from Git and is never uploaded to the public repository.
 
-   - Supabase Project URL.
-   - Supabase anon (public) key.
+### 4. Build and Run
 
-**Important:** Never include your `service_role` key in the desktop application or commit private credentials to GitHub.
-
-5. Place your application logo at:
-
-```text
-Project4/assets/logo.png
-```
-
-6. To generate the application icon, run:
-
-```powershell
-Project4/Make-Icon-From-Logo.ps1
-```
-
-### 4. Build the Application
-
-1. Open the solution using Visual Studio 2022.
-2. Select the `Release` configuration.
-3. Select the `x64` platform.
+1. Open `Sanad.slnx` in Visual Studio.
+2. Select the required configuration, such as **Release**.
+3. Select the appropriate platform.
 4. Build the solution.
-
-The Release configuration uses the static runtime (`/MT`), allowing the executable to run on Windows 10/11 without requiring the Visual C++ runtime to be installed separately.
-
----
+5. Run the generated application executable.
 
 ## Security
 
-Security is implemented across both the desktop application and the backend.
+Security is an important part of the Sanad architecture.
 
-- **HTTPS:** All application network communication uses HTTPS.
-- **Row Level Security:** Database access is protected through PostgreSQL RLS policies.
-- **Authentication:** User authentication is handled by Supabase Auth.
-- **Credential Protection:** Remember Me credentials are protected using Windows DPAPI.
-- **Database Operations:** SQL functions and triggers handle important database operations.
-- **Administrative Access:** Administrative operations are protected by backend authorization rules.
+- Supabase Authentication handles user authentication.
+- Row Level Security policies restrict database access according to user permissions.
+- Administrative operations are protected by role-based authorization.
+- The application uses the public anon key, not the Supabase service role key.
+- HTTPS is used for communication with Supabase.
+- Remember Me data is protected using Windows DPAPI.
+- Sensitive local configuration files are excluded from version control.
 
----
+**Important:** Never include your Supabase service role key or other private credentials in the desktop application or public repository.
 
-## Roadmap
+## Future Improvements
 
 Potential future improvements include:
 
-- Donor-side request acceptance.
-- Map and GPS integration.
-- Mobile application.
-- Push notifications.
-- Donor ratings and reviews.
-- Automatic hiding of expired food donations.
-
----
+- Donation location visualization using maps.
+- More advanced donation tracking.
+- Additional reporting and analytics.
+- Expanded notification functionality.
+- A mobile application.
+- Additional accessibility and user-experience improvements.
 
 ## License
 
-This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See the [`LICENSE`](LICENSE) file for details.
 
 ---
 
-**Sanad (سند) – Connecting generosity with those who need it.**
+**Sanad – Give · Share · Care**
+
+Making charitable donations more organized, accessible, and trackable.
