@@ -4,6 +4,8 @@
 
 The application supports **Arabic, English, and French**, with full Right-to-Left (RTL) interface support for Arabic.
 
+**[Download the latest release](https://github.com/AnasMohamed0815/sanad-donation-app/releases/latest)**
+
 ## Application Tour
 
 ![Sanad Application Tour](docs/screenshots/Sanad_app_tour.png)
@@ -195,22 +197,36 @@ Before building the application, make sure you have:
 
 **Visual Studio 2022 compatibility:** If you are using Visual Studio 2022, change the project's Platform Toolset to **v143** in the project properties, provided the remaining project configuration is compatible.
 
-### 2. Supabase Configuration
+### 2. Supabase
 
-Sanad uses Supabase for authentication, database management, and file storage.
+1. Create a Supabase project and open the **SQL Editor**.
+2. Run the scripts from the `database/` directory in this exact order:
 
-To configure the backend:
+   ```text
+   sanad_00_base_schema.sql
+   -> sanad_pages_8_11.sql
+   -> sanad_signup_trigger.sql
+   -> sanad_02_pages_5_6_7.sql
+   -> sanad_03_quantity_and_status.sql
+   -> sanad_04_admin_approval.sql
+   -> sanad_05_admin_notifications.sql
+   ```
 
-1. Create a Supabase project.
-2. Open the SQL Editor in your Supabase dashboard.
-3. Execute the SQL scripts inside the `database/` directory in the required order.
-4. Configure the required database tables, functions, triggers, and Row Level Security policies.
-5. Create the required storage buckets and configure their access policies.
-6. Configure the application with your Supabase project URL and public anon key.
+   **Optional:** Run `sanad_01_seed_demo_data.sql` after registering a user.
 
-The database scripts include the base schema, user registration trigger, donation management, quantity-based requests, administrative approval, and notification functionality.
+3. Make your account an administrator by running the following SQL command, replacing the email with your registered account's email:
 
-The optional `sanad_01_seed_demo_data.sql` script can be used to insert demonstration data.
+   ```sql
+   UPDATE public.profiles
+   SET role = 'admin'
+   WHERE email = 'you@example.com';
+   ```
+
+4. **Password Reset (SMTP):** To enable password reset emails, go to **Authentication → SMTP Settings**, configure a custom SMTP server, and make sure the Reset Password email template contains:
+
+   ```text
+   {{ .Token }}
+   ```
 
 ### 3. Application Configuration
 
